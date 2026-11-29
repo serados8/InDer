@@ -90,3 +90,7 @@ SQLite dan penjadwal OS tidak satu transaksi atomik. Layanan mencoba memulihkan 
 - [Checklist MVP P7](checklist_mvp.md) — catatan historis, hasil terbaru ada di P8.
 
 Log aplikasi memakai kode tetap; tidak mencetak isi catatan, ID, token, atau raw Error. Tidak ada collector log eksternal. Temuan minimatch tersisa pada tooling Expo/ESLint dan dibahas di laporan security.
+
+## Perbaikan P10 — mobile
+
+Pekerjaan terbaru fokus pada aplikasi iPhone/Android. Sepuluh bug direproduksi, dicatat pada GitHub Issues #2–#11, dan diperbaiki di branch `fix/p10-mobile-bugs`. Hasil: 13 test regresi P10 dan 75 hasil test keseluruhan PASSED; lint/typecheck lulus. Lihat [laporan P10 dan bukti](docs/pertemuan-10/README.md). Informasi web/P8 di atas merupakan dokumentasi pekerjaan sebelumnya; P10 tidak menambah atau menerbitkan web.

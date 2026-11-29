@@ -9,7 +9,9 @@ export const NoteRepository = {
   },
   async get(id: number): Promise<Note> {
     const db = await getDatabase();
-    const row = await db.getFirstAsync<Note>('SELECT * FROM Notes WHERE Id = ?', id);
+    let row: Note | null;
+    try { row = await db.getFirstAsync<Note>('SELECT * FROM Notes WHERE Id = ?', id); }
+    catch { throw new Error('Catatan gagal dimuat. Silakan coba lagi.'); }
     if (!row) throw new Error('Catatan tidak ditemukan.');
     return { ...row, IsCompleted: Boolean(row.IsCompleted) };
   },

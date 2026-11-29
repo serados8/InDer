@@ -10,6 +10,7 @@
   let now = realNow();
   Date.now = () => now;
   let failQueue = false, failCancel = false, failPermission = false, failRead = false, failInit = false;
+  let failClose = false, failCleanup = false;
   let advancePermission = 0, permissionCalls = 0, cancelCalls = 0, closeCalls = 0;
   const pending = new Map<string, any>();
   let received: (notification: any) => void = () => {};
@@ -25,7 +26,7 @@
       return { changes: result.changes, lastInsertRowId: Number(result.lastInsertRowid) };
     },
     async withTransactionAsync(action: () => Promise<void>) { await action(); },
-    async closeAsync() { closeCalls++; },
+    async closeAsync() { closeCalls++; if (failClose) throw new Error('Close failed'); },
   };
   const notifications = {
     IosAuthorizationStatus: { PROVISIONAL: 3 },
@@ -47,7 +48,7 @@
     },
     async cancelScheduledNotificationAsync(id: string) {
       cancelCalls++;
-      if (failCancel) throw new Error('Native cancel bridge failed: private details');
+      if (failCancel || (failCleanup && cancelCalls > 1)) throw new Error('Native cancel bridge failed: private details');
       pending.delete(id);
     },
     addNotificationReceivedListener(callback: typeof received) { received = callback; return { remove() {} }; },
@@ -85,6 +86,7 @@
     db.close(); db = new DatabaseSync(':memory:'); db.exec(schema);
     now = realNow(); pending.clear();
     failQueue = failCancel = failPermission = failRead = failInit = false;
+    failClose = failCleanup = false;
     advancePermission = permissionCalls = cancelCalls = closeCalls = 0;
   });
   after(() => { db.close(); Date.now = realNow; Module._load = originalLoad; });
@@ -161,5 +163,21 @@
     await NoteService.delete(id);
     await assert.rejects(() => NoteRepository.get(id), /tidak ditemukan/);
     assert.equal(cancelCalls, 0);
+  });
+  test('P10-02 pendukung: cleanup gagal dilaporkan sebagai kemungkinan notifikasi masih aktif', async () => {
+    failQueue = failCleanup = true;
+    await assert.rejects(() => NotificationService.test(), /jadwal gagal dibersihkan.*mungkin masih berbunyi/);
+    assert.equal(pending.has('inder-test'), true);
+  });
+  test('P10-03 pendukung: exception izin tidak keluar sebagai pesan native mentah', async () => {
+    failPermission = true;
+    await assert.rejects(() => NotificationService.test(), /Uji notifikasi gagal/);
+    assert.equal(pending.size, 0);
+  });
+  test('P10-05 pendukung: close gagal tidak menutupi error utama atau mencegah retry', async () => {
+    const database = freshDatabase(); failInit = failClose = true;
+    await assert.rejects(() => database.getDatabase(), /Database gagal dibuka/);
+    failInit = failClose = false;
+    assert.equal(await database.getDatabase(), adapter);
   });
 }
