@@ -1,0 +1,243 @@
+TAP version 13
+# (node:41260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+not ok 1 - P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+  ---
+  duration_ms: 4.2044
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid deadline must be rejected before cancelling the old schedule
+    
+    2 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:99:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+not ok 2 - P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+  ---
+  duration_ms: 0.6545
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:102:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    no ghost test notification after reporting failure
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:105:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+not ok 3 - P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+  ---
+  duration_ms: 0.6789
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:107:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Uji notifikasi gagal/. Input:
+    
+    'Native cancel bridge failed: private details'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Native cancel bridge failed: private details'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:110:14)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:109:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+not ok 4 - P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+  ---
+  duration_ms: 0.5491
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:114:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /gagal.*dimuat/. Input:
+    
+    'SQLITE_BUSY /private/inder.db'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'SQLITE_BUSY /private/inder.db'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:119:16)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:118:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+not ok 5 - P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+  ---
+  duration_ms: 3.2792
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:124:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:127:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+not ok 6 - P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+  ---
+  duration_ms: 2.6365
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:131:3'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:133:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+not ok 7 - P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+  ---
+  duration_ms: 85.3028
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:137:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 1795970220000
+    - 1795970267123
+              ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1795970267123
+  actual: 1795970220000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:143:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+not ok 8 - P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+  ---
+  duration_ms: 0.4994
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:145:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:149:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-09: catatan hilang ditolak sebelum meminta izin OS
+not ok 9 - P10-09: catatan hilang ditolak sebelum meminta izin OS
+  ---
+  duration_ms: 0.5671
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:153:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:155:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+not ok 10 - P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+  ---
+  duration_ms: 0.6477
+  type: 'test'
+  location: 'C:\\Users\\Muhammad Ridho H\\Desktop\\InDer\\tests\\p10-regressions.test.ts:158:3'
+  failureType: 'testCodeFailure'
+  error: 'Catatan gagal dihapus.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.delete (C:\Users\Muhammad Ridho H\Desktop\InDer\src\services\NoteService.ts:84:19)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Muhammad Ridho H\Desktop\InDer\tests\p10-regressions.test.ts:161:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 444.9559
