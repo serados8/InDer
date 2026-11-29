@@ -19,7 +19,7 @@ Baseline aplikasi: `57a582e`. Branch perbaikan: `fix/p10-mobile-bugs`. Audit dil
 | P10-09 | [#10](https://github.com/serados8/InDer/issues/10) | Catatan hilang memicu dialog izin yang sia-sia | Periksa keberadaan catatan sebelum meminta izin OS |
 | P10-10 | [#11](https://github.com/serados8/InDer/issues/11) | Hapus catatan biasa ikut gagal ketika API notifikasi gagal | Hanya batalkan jadwal jika record reminder tersedia |
 
-Nomor, URL, status GitHub, dan commit perbaikan dicatat di [issues.json](issues.json).
+Seluruh 10 issue (#2 sampai #11) sudah CLOSED/completed setelah commit perbaikan `ba1cc5f` di-push. Nomor, URL, status GitHub, dan commit perbaikan dicatat di [issues.json](issues.json).
 
 ## Bukti sebelum dan sesudah
 
