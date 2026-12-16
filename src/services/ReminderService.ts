@@ -4,7 +4,7 @@ import { Note } from '../models/Note';
 import { Reminder } from '../models/Reminder';
 import { validateReminderDate } from '../utils/ValidationUtils';
 import { NotificationService } from './NotificationService';
-import { isUpcomingReminder } from './ReminderRules';
+import { isUpcomingReminder } from '../domain/ReminderRules';
 
 async function restore(note: Note, previous: Reminder | null) {
   if (isUpcomingReminder(previous)) {
@@ -15,11 +15,13 @@ async function restore(note: Note, previous: Reminder | null) {
 export const ReminderService = {
   async save(noteId: number, date: Date) {
     validateReminderDate(date);
+    const note = await NoteRepository.get(noteId);
+    const previous = await ReminderRepository.get(noteId);
     if (!await NotificationService.permission(true)) {
       throw new Error('Izin notifikasi diperlukan agar pengingat dapat bekerja. Buka Pengaturan untuk memberikan izin.');
     }
-    const note = await NoteRepository.get(noteId);
-    const previous = await ReminderRepository.get(noteId);
+    // Permission prompts and database reads can outlive the selected deadline.
+    validateReminderDate(date);
     await NotificationService.cancel(noteId);
     try {
       await NotificationService.schedule(note, date);

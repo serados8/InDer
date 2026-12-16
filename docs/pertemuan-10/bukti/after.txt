@@ -1,0 +1,90 @@
+TAP version 13
+# (node:40940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+ok 1 - P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+  ---
+  duration_ms: 3.0085
+  type: 'test'
+  ...
+# Subtest: P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+ok 2 - P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+  ---
+  duration_ms: 0.6673
+  type: 'test'
+  ...
+# Subtest: P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+ok 3 - P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+  ---
+  duration_ms: 0.6501
+  type: 'test'
+  ...
+# Subtest: P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+ok 4 - P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+  ---
+  duration_ms: 0.6048
+  type: 'test'
+  ...
+# Subtest: P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+ok 5 - P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+  ---
+  duration_ms: 4.0258
+  type: 'test'
+  ...
+# Subtest: P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+ok 6 - P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+  ---
+  duration_ms: 3.8541
+  type: 'test'
+  ...
+# Subtest: P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+ok 7 - P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+  ---
+  duration_ms: 53.0081
+  type: 'test'
+  ...
+# Subtest: P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+ok 8 - P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+  ---
+  duration_ms: 0.6998
+  type: 'test'
+  ...
+# Subtest: P10-09: catatan hilang ditolak sebelum meminta izin OS
+ok 9 - P10-09: catatan hilang ditolak sebelum meminta izin OS
+  ---
+  duration_ms: 0.633
+  type: 'test'
+  ...
+# Subtest: P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+ok 10 - P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+  ---
+  duration_ms: 0.9154
+  type: 'test'
+  ...
+# Subtest: P10-02 pendukung: cleanup gagal dilaporkan sebagai kemungkinan notifikasi masih aktif
+ok 11 - P10-02 pendukung: cleanup gagal dilaporkan sebagai kemungkinan notifikasi masih aktif
+  ---
+  duration_ms: 0.5402
+  type: 'test'
+  ...
+# Subtest: P10-03 pendukung: exception izin tidak keluar sebagai pesan native mentah
+ok 12 - P10-03 pendukung: exception izin tidak keluar sebagai pesan native mentah
+  ---
+  duration_ms: 0.4208
+  type: 'test'
+  ...
+# Subtest: P10-05 pendukung: close gagal tidak menutupi error utama atau mencegah retry
+ok 13 - P10-05 pendukung: close gagal tidak menutupi error utama atau mencegah retry
+  ---
+  duration_ms: 4.6283
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.0767

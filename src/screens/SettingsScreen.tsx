@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AppState, Linking, Platform, ScrollView, Text, View } from 'react-native';
 import { NotificationService } from '../services/NotificationService';
-import { Button } from '../components/Button';
-import { styles } from '../constants/Theme';
+import { NotesAction } from '../components/NotesAction';
+import { notesStyles as ui } from '../constants/NotesTheme';
 
 export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const [status, setStatus] = useState('Memeriksa…');
   const [busy, setBusy] = useState(true);
+  const [showDetails, setShowDetails] = useState(false);
   const [details, setDetails] = useState<string[]>([]);
   const [testMessage, setTestMessage] = useState('');
   async function check(request = false) {
@@ -44,27 +45,36 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       setTestMessage(error instanceof Error ? error.message : 'Uji notifikasi gagal.');
     } finally { setBusy(false); }
   }
-  return <ScrollView contentContainerStyle={styles.content}>
-    <Button label="‹ Kembali" secondary onPress={onBack} />
-    <Text style={styles.title}>Pengaturan</Text>
-    <View style={styles.card}><Text style={styles.heading}>InDer · Pengingat Instan</Text>
-      <Text style={styles.muted}>Versi 1.0.0</Text>
-      <Text style={styles.body}>Teman sederhana untuk mencatat ide, tugas, dan hal penting selama kuliah.</Text></View>
-    <View style={styles.card}><Text style={styles.heading}>Izin notifikasi</Text><Text style={styles.body}>{status}</Text>
-      {details.map(detail => <Text key={detail} style={styles.muted}>{detail}</Text>)}
-      <Text style={styles.muted}>{Platform.OS === 'web' ? 'Pengingat lokal tersedia di aplikasi iPhone dan Android.'
-        : 'Jika izin pernah ditolak, aktifkan notifikasi melalui pengaturan perangkat.'}</Text>
-      <Button label="Minta Izin Notifikasi" disabled={busy || Platform.OS === 'web'}
-        onPress={() => { setBusy(true); void check(true); }} />
-      <Button label="Uji Notifikasi 10 Detik" secondary disabled={busy || Platform.OS === 'web'}
-        onPress={() => void testNotification()} />
-      {!!testMessage && <Text accessibilityLiveRegion="polite" style={styles.muted}>{testMessage}</Text>}
-      {Platform.OS !== 'web' && <Button label="Buka Pengaturan Perangkat" secondary onPress={() => {
-        void Linking.openSettings().catch(() => setStatus('Pengaturan perangkat gagal dibuka.'));
-      }} />}
+  return <ScrollView style={ui.page} contentContainerStyle={ui.content}>
+    <NotesAction label="‹ Kembali" onPress={onBack} />
+    <Text accessibilityRole="header" style={ui.title}>Pengaturan</Text>
+    <Text style={ui.heading}>Notifikasi</Text>
+    <View style={ui.panel}>
+      <View style={{ paddingVertical: 14 }}>
+        <Text style={ui.muted}>{status}</Text>
+      </View>
+      {Platform.OS !== 'web' && <>
+        {status !== 'Diizinkan' && <View style={ui.divider}>
+          <NotesAction label="Minta izin" disabled={busy} onPress={() => { setBusy(true); void check(true); }} />
+        </View>}
+        <View style={ui.divider}>
+          <NotesAction label="Uji notifikasi · 10 detik" disabled={busy} onPress={() => void testNotification()} />
+        </View>
+        <View style={ui.divider}>
+          <NotesAction label="Pengaturan perangkat" onPress={() => {
+            void Linking.openSettings().catch(() => setStatus('Pengaturan perangkat gagal dibuka.'));
+          }} />
+        </View>
+      </>}
+      {!!details.length && <View style={ui.divider}>
+        <NotesAction label={showDetails ? 'Tutup rincian' : 'Rincian notifikasi'} expanded={showDetails}
+          onPress={() => setShowDetails(value => !value)} />
+        {showDetails && <View style={{ gap: 8, paddingBottom: 14 }}>
+          {details.map(detail => <Text key={detail} style={ui.muted}>{detail}</Text>)}
+        </View>}
+      </View>}
     </View>
-    <View style={styles.card}><Text style={styles.heading}>Tersimpan di perangkatmu</Text>
-      <Text style={styles.body}>Catatan dan pengingat disimpan secara lokal. Tanpa akun, server, atau sinkronisasi awan.</Text>
-      <Text style={styles.muted}>Menghapus aplikasi juga dapat menghapus semua catatan.</Text></View>
+    {!!testMessage && <Text accessibilityLiveRegion="polite" style={ui.muted}>{testMessage}</Text>}
+    <Text style={ui.muted}>InDer 1.0.0 · Catatan tersimpan di perangkat.</Text>
   </ScrollView>;
 }

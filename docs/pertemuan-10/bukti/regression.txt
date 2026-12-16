@@ -1,0 +1,484 @@
+
+> inder@1.0.0 verify
+> npm run typecheck && npm run lint && npm test
+
+
+> inder@1.0.0 typecheck
+> tsc --noEmit
+
+
+> inder@1.0.0 lint
+> expo lint
+
+
+> inder@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.ts tests/unit/*.test.ts
+
+TAP version 13
+# (node:17580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: security: payload SQL disimpan literal tanpa mengubah tabel atau catatan lain
+ok 1 - security: payload SQL disimpan literal tanpa mengubah tabel atau catatan lain
+  ---
+  duration_ms: 16.0751
+  type: 'test'
+  ...
+# Subtest: pemilih jam mempertahankan tanggal dan pemilih tanggal mempertahankan jam
+ok 2 - pemilih jam mempertahankan tanggal dan pemilih tanggal mempertahankan jam
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: Alur catatan dan pengingat dengan SQLite nyata
+    # Subtest: validasi judul dan pembuatan catatan
+    ok 1 - validasi judul dan pembuatan catatan
+      ---
+      duration_ms: 1.0672
+      type: 'test'
+      ...
+    # Subtest: pencarian judul, isi, dan filter
+    ok 2 - pencarian judul, isi, dan filter
+      ---
+      duration_ms: 0.4029
+      type: 'test'
+      ...
+    # Subtest: waktu lampau dan penolakan izin tidak membuat pengingat
+    ok 3 - waktu lampau dan penolakan izin tidak membuat pengingat
+      ---
+      duration_ms: 0.4031
+      type: 'test'
+      ...
+    # Subtest: membuat dan mengganti satu pengingat
+    ok 4 - membuat dan mengganti satu pengingat
+      ---
+      duration_ms: 3.0123
+      type: 'test'
+      ...
+    # Subtest: jadwal yang tidak masuk antrean tidak dianggap berhasil
+    ok 5 - jadwal yang tidak masuk antrean tidak dianggap berhasil
+      ---
+      duration_ms: 0.4843
+      type: 'test'
+      ...
+    # Subtest: uji 10 detik memakai jadwal terpisah dari pengingat catatan
+    ok 6 - uji 10 detik memakai jadwal terpisah dari pengingat catatan
+      ---
+      duration_ms: 0.2464
+      type: 'test'
+      ...
+    # Subtest: kegagalan penjadwalan dan penyimpanan memulihkan pengingat lama
+    ok 7 - kegagalan penjadwalan dan penyimpanan memulihkan pengingat lama
+      ---
+      duration_ms: 0.6528
+      type: 'test'
+      ...
+    # Subtest: edit catatan memperbarui isi notifikasi dan status dapat dibalik
+    ok 8 - edit catatan memperbarui isi notifikasi dan status dapat dibalik
+      ---
+      duration_ms: 4.2263
+      type: 'test'
+      ...
+    # Subtest: catatan dan pengingat bertahan setelah database dibuka ulang
+    ok 9 - catatan dan pengingat bertahan setelah database dibuka ulang
+      ---
+      duration_ms: 3.2347
+      type: 'test'
+      ...
+    # Subtest: foreign key dan batas satu pengingat ditegakkan
+    ok 10 - foreign key dan batas satu pengingat ditegakkan
+      ---
+      duration_ms: 0.2894
+      type: 'test'
+      ...
+    # Subtest: catatan tanpa isi dapat dibuat, diedit, dan dihapus tanpa pengingat
+    ok 11 - catatan tanpa isi dapat dibuat, diedit, dan dihapus tanpa pengingat
+      ---
+      duration_ms: 3.6742
+      type: 'test'
+      ...
+    # Subtest: gagal membaca database memberi pesan Indonesia dan dapat dicoba lagi
+    ok 12 - gagal membaca database memberi pesan Indonesia dan dapat dicoba lagi
+      ---
+      duration_ms: 0.2323
+      type: 'test'
+      ...
+    # Subtest: gagal menyimpan catatan tidak membuat record baru
+    ok 13 - gagal menyimpan catatan tidak membuat record baru
+      ---
+      duration_ms: 0.2491
+      type: 'test'
+      ...
+    # Subtest: gagal edit mempertahankan isi catatan dan mengembalikan isi notifikasi
+    ok 14 - gagal edit mempertahankan isi catatan dan mengembalikan isi notifikasi
+      ---
+      duration_ms: 0.3418
+      type: 'test'
+      ...
+    # Subtest: gagal menyelesaikan catatan tidak mengubah statusnya
+    ok 15 - gagal menyelesaikan catatan tidak mengubah statusnya
+      ---
+      duration_ms: 0.1894
+      type: 'test'
+      ...
+    # Subtest: gagal hapus pengingat memulihkan jadwal tanpa kehilangan record
+    ok 16 - gagal hapus pengingat memulihkan jadwal tanpa kehilangan record
+      ---
+      duration_ms: 0.3315
+      type: 'test'
+      ...
+    # Subtest: gagal hapus catatan menjaga catatan, pengingat, dan jadwal
+    ok 17 - gagal hapus catatan menjaga catatan, pengingat, dan jadwal
+      ---
+      duration_ms: 0.3392
+      type: 'test'
+      ...
+    # Subtest: gagal membatalkan notifikasi tidak menghapus pengingat
+    ok 18 - gagal membatalkan notifikasi tidak menghapus pengingat
+      ---
+      duration_ms: 0.2228
+      type: 'test'
+      ...
+    # Subtest: operasi pada catatan hilang ditolak tanpa menambah jadwal
+    ok 19 - operasi pada catatan hilang ditolak tanpa menambah jadwal
+      ---
+      duration_ms: 0.1708
+      type: 'test'
+      ...
+    # Subtest: hapus pengingat membatalkan notifikasi
+    ok 20 - hapus pengingat membatalkan notifikasi
+      ---
+      duration_ms: 0.8677
+      type: 'test'
+      ...
+    # Subtest: hapus catatan menghapus pengingat dan notifikasi
+    ok 21 - hapus catatan menghapus pengingat dan notifikasi
+      ---
+      duration_ms: 3.4845
+      type: 'test'
+      ...
+    1..21
+ok 3 - Alur catatan dan pengingat dengan SQLite nyata
+  ---
+  duration_ms: 25.7491
+  type: 'test'
+  ...
+# Subtest: security: demo hanya melayani artefak, menolak traversal, dan memasang header SQLite
+ok 4 - security: demo hanya melayani artefak, menolak traversal, dan memasang header SQLite
+  ---
+  duration_ms: 80.8422
+  type: 'test'
+  ...
+# Subtest: N1: judul kosong dan whitespace ditolak dengan pesan Indonesia
+ok 5 - N1: judul kosong dan whitespace ditolak dengan pesan Indonesia
+  ---
+  duration_ms: 1.9148
+  type: 'test'
+  ...
+# Subtest: N2: judul valid termasuk karakter Indonesia, apostrof, dan emoji diterima
+ok 6 - N2: judul valid termasuk karakter Indonesia, apostrof, dan emoji diterima
+  ---
+  duration_ms: 0.3717
+  type: 'test'
+  ...
+# (node:34028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+ok 7 - P10-01: dialog izin melewati deadline tidak membatalkan jadwal lama
+  ---
+  duration_ms: 3.9543
+  type: 'test'
+  ...
+# Subtest: P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+ok 8 - P10-02: gagal verifikasi uji notifikasi membersihkan jadwal yang sudah dibuat
+  ---
+  duration_ms: 0.8731
+  type: 'test'
+  ...
+# Subtest: P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+ok 9 - P10-03: kegagalan membatalkan uji memberi pesan aman berbahasa Indonesia
+  ---
+  duration_ms: 0.7459
+  type: 'test'
+  ...
+# Subtest: P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+ok 10 - P10-04: kegagalan pembacaan detail tidak membocorkan raw SQLite error
+  ---
+  duration_ms: 0.6658
+  type: 'test'
+  ...
+# Subtest: P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+ok 11 - P10-05: koneksi SQLite ditutup setelah inisialisasi gagal sebelum retry
+  ---
+  duration_ms: 4.0084
+  type: 'test'
+  ...
+# Subtest: P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+ok 12 - P10-06: database versi lebih baru ditolak tanpa menulis ulang skema
+  ---
+  duration_ms: 3.758
+  type: 'test'
+  ...
+# Subtest: P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+ok 13 - P10-07: membuka edit pengingat tidak memotong detik jadwal yang tersimpan
+  ---
+  duration_ms: 49.7987
+  type: 'test'
+  ...
+# Subtest: P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+ok 14 - P10-08: notifikasi catatan tidak dinyatakan sebagai keberhasilan tombol uji
+  ---
+  duration_ms: 0.4406
+  type: 'test'
+  ...
+# Subtest: P10-09: catatan hilang ditolak sebelum meminta izin OS
+ok 15 - P10-09: catatan hilang ditolak sebelum meminta izin OS
+  ---
+  duration_ms: 0.4796
+  type: 'test'
+  ...
+# Subtest: P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+ok 16 - P10-10: hapus catatan tanpa pengingat tetap bekerja ketika API notifikasi gagal
+  ---
+  duration_ms: 0.7155
+  type: 'test'
+  ...
+# Subtest: P10-02 pendukung: cleanup gagal dilaporkan sebagai kemungkinan notifikasi masih aktif
+ok 17 - P10-02 pendukung: cleanup gagal dilaporkan sebagai kemungkinan notifikasi masih aktif
+  ---
+  duration_ms: 0.4211
+  type: 'test'
+  ...
+# Subtest: P10-03 pendukung: exception izin tidak keluar sebagai pesan native mentah
+ok 18 - P10-03 pendukung: exception izin tidak keluar sebagai pesan native mentah
+  ---
+  duration_ms: 0.3299
+  type: 'test'
+  ...
+# Subtest: P10-05 pendukung: close gagal tidak menutupi error utama atau mencegah retry
+ok 19 - P10-05 pendukung: close gagal tidak menutupi error utama atau mencegah retry
+  ---
+  duration_ms: 3.7383
+  type: 'test'
+  ...
+# Subtest: R1: tanggal tidak valid ditolak
+ok 20 - R1: tanggal tidak valid ditolak
+  ---
+  duration_ms: 1.6544
+  type: 'test'
+  ...
+# Subtest: R2: waktu lampau dan tepat sekarang ditolak
+ok 21 - R2: waktu lampau dan tepat sekarang ditolak
+  ---
+  duration_ms: 0.278
+  type: 'test'
+  ...
+# Subtest: R3: waktu mendatang diterima tanpa mengubah tanggal input
+ok 22 - R3: waktu mendatang diterima tanpa mengubah tanggal input
+  ---
+  duration_ms: 0.3327
+  type: 'test'
+  ...
+# Subtest: R4: zona waktu berbeda dengan momen yang sama menghasilkan validasi yang sama
+ok 23 - R4: zona waktu berbeda dengan momen yang sama menghasilkan validasi yang sama
+  ---
+  duration_ms: 0.1814
+  type: 'test'
+  ...
+# {"event":"MUTATION_FAILED","level":"warn","action":"show_error_and_retry"}
+# {"event":"REFRESH_FAILED","level":"warn","action":"reload_without_repeating_write"}
+# {"event":"MUTATION_FAILED","level":"warn","action":"show_error_and_retry"}
+# Subtest: aksi berhasil disimpan sebelum daftar dimuat ulang
+ok 24 - aksi berhasil disimpan sebelum daftar dimuat ulang
+  ---
+  duration_ms: 1.0987
+  type: 'test'
+  ...
+# Subtest: gagal menyimpan tidak menampilkan sukses atau memuat ulang
+ok 25 - gagal menyimpan tidak menampilkan sukses atau memuat ulang
+  ---
+  duration_ms: 0.5635
+  type: 'test'
+  ...
+# Subtest: gagal memuat ulang setelah simpan tidak mengulangi aksi dan tetap dilaporkan tersimpan
+ok 26 - gagal memuat ulang setelah simpan tidak mengulangi aksi dan tetap dilaporkan tersimpan
+  ---
+  duration_ms: 0.1994
+  type: 'test'
+  ...
+# Subtest: kegagalan tanpa objek Error memakai pesan Indonesia
+ok 27 - kegagalan tanpa objek Error memakai pesan Indonesia
+  ---
+  duration_ms: 0.1466
+  type: 'test'
+  ...
+# Subtest: US3: semua mempertahankan seluruh catatan dan urutannya
+ok 28 - US3: semua mempertahankan seluruh catatan dan urutannya
+  ---
+  duration_ms: 1.5229
+  type: 'test'
+  ...
+# Subtest: US3: selesai dan belum selesai membagi catatan tanpa tumpang tindih
+ok 29 - US3: selesai dan belum selesai membagi catatan tanpa tumpang tindih
+  ---
+  duration_ms: 0.1591
+  type: 'test'
+  ...
+# Subtest: US3: memiliki reminder tetap mencakup pengingat lampau
+ok 30 - US3: memiliki reminder tetap mencakup pengingat lampau
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: US3: pencarian dan filter diterapkan bersama
+ok 31 - US3: pencarian dan filter diterapkan bersama
+  ---
+  duration_ms: 0.1808
+  type: 'test'
+  ...
+# Subtest: US3: filter tidak mengubah array/objek asal dan menangani daftar kosong
+ok 32 - US3: filter tidak mengubah array/objek asal dan menangani daftar kosong
+  ---
+  duration_ms: 0.211
+  type: 'test'
+  ...
+# Subtest: US1: judul kosong/whitespace tidak dapat disimpan
+ok 33 - US1: judul kosong/whitespace tidak dapat disimpan
+  ---
+  duration_ms: 0.8324
+  type: 'test'
+  ...
+# Subtest: US1: isi opsional dan spasi luar dibuang
+ok 34 - US1: isi opsional dan spasi luar dibuang
+  ---
+  duration_ms: 0.5888
+  type: 'test'
+  ...
+# Subtest: US1: baris dan spasi di dalam isi tidak dirusak
+ok 35 - US1: baris dan spasi di dalam isi tidak dirusak
+  ---
+  duration_ms: 0.104
+  type: 'test'
+  ...
+# Subtest: US1: Unicode ekuivalen dinormalisasi tanpa membuang emoji/apostrof
+ok 36 - US1: Unicode ekuivalen dinormalisasi tanpa membuang emoji/apostrof
+  ---
+  duration_ms: 0.1039
+  type: 'test'
+  ...
+# Subtest: US2: judul dan isi dapat dicari tanpa peka kapital
+ok 37 - US2: judul dan isi dapat dicari tanpa peka kapital
+  ---
+  duration_ms: 1.1819
+  type: 'test'
+  ...
+# Subtest: US2: query kosong atau whitespace cocok dengan setiap catatan
+ok 38 - US2: query kosong atau whitespace cocok dengan setiap catatan
+  ---
+  duration_ms: 0.1849
+  type: 'test'
+  ...
+# Subtest: US2: frasa yang hanya terbentuk dari sambungan judul dan isi tidak cocok
+ok 39 - US2: frasa yang hanya terbentuk dari sambungan judul dan isi tidak cocok
+  ---
+  duration_ms: 0.1653
+  type: 'test'
+  ...
+# Subtest: US2: Unicode dengan bentuk berbeda tetap cocok
+ok 40 - US2: Unicode dengan bentuk berbeda tetap cocok
+  ---
+  duration_ms: 0.222
+  type: 'test'
+  ...
+# Subtest: US2: simbol wildcard SQL diperlakukan sebagai karakter biasa
+ok 41 - US2: simbol wildcard SQL diperlakukan sebagai karakter biasa
+  ---
+  duration_ms: 0.2739
+  type: 'test'
+  ...
+# Subtest: US4: invalid, lampau, dan tepat sekarang ditolak
+ok 42 - US4: invalid, lampau, dan tepat sekarang ditolak
+  ---
+  duration_ms: 0.993
+  type: 'test'
+  ...
+# Subtest: US4: satu milidetik di masa depan valid
+ok 43 - US4: satu milidetik di masa depan valid
+  ---
+  duration_ms: 0.1719
+  type: 'test'
+  ...
+# Subtest: US4: tanpa pengingat, nonaktif, tanggal invalid, dan kedaluwarsa tidak dijadwalkan ulang
+ok 44 - US4: tanpa pengingat, nonaktif, tanggal invalid, dan kedaluwarsa tidak dijadwalkan ulang
+  ---
+  duration_ms: 0.9108
+  type: 'test'
+  ...
+# Subtest: US4: pengingat aktif di masa depan layak dijadwalkan
+ok 45 - US4: pengingat aktif di masa depan layak dijadwalkan
+  ---
+  duration_ms: 0.1055
+  type: 'test'
+  ...
+# Subtest: US4: tanggal ISO dengan zona waktu berbeda tetap dibandingkan sebagai waktu absolut
+ok 46 - US4: tanggal ISO dengan zona waktu berbeda tetap dibandingkan sebagai waktu absolut
+  ---
+  duration_ms: 0.1639
+  type: 'test'
+  ...
+# Subtest: log kegagalan tidak mengandung isi error, catatan, token, atau baris injeksi
+ok 47 - log kegagalan tidak mengandung isi error, catatan, token, atau baris injeksi
+  ---
+  duration_ms: 2.2717
+  type: 'test'
+  ...
+# Subtest: kode log di luar allowlist ditolak termasuk properti prototype
+ok 48 - kode log di luar allowlist ditolak termasuk properti prototype
+  ---
+  duration_ms: 0.3513
+  type: 'test'
+  ...
+# Subtest: kegagalan output log tidak menggagalkan penanganan mutasi
+ok 49 - kegagalan output log tidak menggagalkan penanganan mutasi
+  ---
+  duration_ms: 0.4076
+  type: 'test'
+  ...
+# Subtest: US5: hanya pengingat aktif di masa depan yang muncul
+ok 50 - US5: hanya pengingat aktif di masa depan yang muncul
+  ---
+  duration_ms: 1.8597
+  type: 'test'
+  ...
+# Subtest: US5: urutkan berdasarkan waktu absolut, bukan urutan leksikografis ISO
+ok 51 - US5: urutkan berdasarkan waktu absolut, bukan urutan leksikografis ISO
+  ---
+  duration_ms: 0.1314
+  type: 'test'
+  ...
+# Subtest: US5: waktu sama diurutkan dengan Id agar hasil konsisten
+ok 52 - US5: waktu sama diurutkan dengan Id agar hasil konsisten
+  ---
+  duration_ms: 0.0914
+  type: 'test'
+  ...
+# Subtest: US5: menyelesaikan catatan tidak otomatis membatalkan pengingat
+ok 53 - US5: menyelesaikan catatan tidak otomatis membatalkan pengingat
+  ---
+  duration_ms: 0.1664
+  type: 'test'
+  ...
+# Subtest: US5: array sumber tidak berubah dan daftar kosong didukung
+ok 54 - US5: array sumber tidak berubah dan daftar kosong didukung
+  ---
+  duration_ms: 0.1111
+  type: 'test'
+  ...
+1..54
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 503.1452

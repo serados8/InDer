@@ -2,7 +2,7 @@
   require('./Setup.ts');
   const { test } = require('node:test');
   const assert = require('node:assert/strict');
-  const { filterNotes } = require('../../src/services/NoteRules.ts');
+  const { filterNotes } = require('../../src/domain/NoteRules.ts');
   const { makeNote, makeReminder } = require('./Fixtures.ts');
   const notes = [makeNote({ Id: 1 }), makeNote({ Id: 2, IsCompleted: true }),
     makeNote({ Id: 3, Title: 'Belanja', Reminder: makeReminder({ NoteId: 3, ReminderDateTime: '2020-01-01T00:00:00Z' }) })];

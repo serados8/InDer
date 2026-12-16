@@ -1,0 +1,1439 @@
+
+> inder@1.0.0 test:unit
+> node --experimental-strip-types --test tests/unit/*.test.ts tests/note-validation.test.ts tests/reminder-validation.test.ts
+
+TAP version 13
+# Subtest: N1: judul kosong dan whitespace ditolak dengan pesan Indonesia
+ok 1 - N1: judul kosong dan whitespace ditolak dengan pesan Indonesia
+  ---
+  duration_ms: 2.7477
+  type: 'test'
+  ...
+# Subtest: N2: judul valid termasuk karakter Indonesia, apostrof, dan emoji diterima
+ok 2 - N2: judul valid termasuk karakter Indonesia, apostrof, dan emoji diterima
+  ---
+  duration_ms: 0.4934
+  type: 'test'
+  ...
+# Subtest: R1: tanggal tidak valid ditolak
+ok 3 - R1: tanggal tidak valid ditolak
+  ---
+  duration_ms: 2.9298
+  type: 'test'
+  ...
+# Subtest: R2: waktu lampau dan tepat sekarang ditolak
+ok 4 - R2: waktu lampau dan tepat sekarang ditolak
+  ---
+  duration_ms: 0.3884
+  type: 'test'
+  ...
+# Subtest: R3: waktu mendatang diterima tanpa mengubah tanggal input
+ok 5 - R3: waktu mendatang diterima tanpa mengubah tanggal input
+  ---
+  duration_ms: 0.4226
+  type: 'test'
+  ...
+# Subtest: R4: zona waktu berbeda dengan momen yang sama menghasilkan validasi yang sama
+ok 6 - R4: zona waktu berbeda dengan momen yang sama menghasilkan validasi yang sama
+  ---
+  duration_ms: 0.2696
+  type: 'test'
+  ...
+# {"event":"MUTATION_FAILED","level":"warn","action":"show_error_and_retry"}
+# {"event":"REFRESH_FAILED","level":"warn","action":"reload_without_repeating_write"}
+# {"event":"MUTATION_FAILED","level":"warn","action":"show_error_and_retry"}
+# Subtest: aksi berhasil disimpan sebelum daftar dimuat ulang
+ok 7 - aksi berhasil disimpan sebelum daftar dimuat ulang
+  ---
+  duration_ms: 2.6919
+  type: 'test'
+  ...
+# Subtest: gagal menyimpan tidak menampilkan sukses atau memuat ulang
+ok 8 - gagal menyimpan tidak menampilkan sukses atau memuat ulang
+  ---
+  duration_ms: 1.2742
+  type: 'test'
+  ...
+# Subtest: gagal memuat ulang setelah simpan tidak mengulangi aksi dan tetap dilaporkan tersimpan
+ok 9 - gagal memuat ulang setelah simpan tidak mengulangi aksi dan tetap dilaporkan tersimpan
+  ---
+  duration_ms: 0.4908
+  type: 'test'
+  ...
+# Subtest: kegagalan tanpa objek Error memakai pesan Indonesia
+ok 10 - kegagalan tanpa objek Error memakai pesan Indonesia
+  ---
+  duration_ms: 0.3754
+  type: 'test'
+  ...
+# Subtest: US3: semua mempertahankan seluruh catatan dan urutannya
+ok 11 - US3: semua mempertahankan seluruh catatan dan urutannya
+  ---
+  duration_ms: 2.9321
+  type: 'test'
+  ...
+# Subtest: US3: selesai dan belum selesai membagi catatan tanpa tumpang tindih
+ok 12 - US3: selesai dan belum selesai membagi catatan tanpa tumpang tindih
+  ---
+  duration_ms: 0.5454
+  type: 'test'
+  ...
+# Subtest: US3: memiliki reminder tetap mencakup pengingat lampau
+ok 13 - US3: memiliki reminder tetap mencakup pengingat lampau
+  ---
+  duration_ms: 0.3729
+  type: 'test'
+  ...
+# Subtest: US3: pencarian dan filter diterapkan bersama
+ok 14 - US3: pencarian dan filter diterapkan bersama
+  ---
+  duration_ms: 0.2781
+  type: 'test'
+  ...
+# Subtest: US3: filter tidak mengubah array/objek asal dan menangani daftar kosong
+ok 15 - US3: filter tidak mengubah array/objek asal dan menangani daftar kosong
+  ---
+  duration_ms: 0.4738
+  type: 'test'
+  ...
+# Subtest: US1: judul kosong/whitespace tidak dapat disimpan
+ok 16 - US1: judul kosong/whitespace tidak dapat disimpan
+  ---
+  duration_ms: 1.3393
+  type: 'test'
+  ...
+# Subtest: US1: isi opsional dan spasi luar dibuang
+ok 17 - US1: isi opsional dan spasi luar dibuang
+  ---
+  duration_ms: 0.8287
+  type: 'test'
+  ...
+# Subtest: US1: baris dan spasi di dalam isi tidak dirusak
+ok 18 - US1: baris dan spasi di dalam isi tidak dirusak
+  ---
+  duration_ms: 0.1612
+  type: 'test'
+  ...
+# Subtest: US1: Unicode ekuivalen dinormalisasi tanpa membuang emoji/apostrof
+ok 19 - US1: Unicode ekuivalen dinormalisasi tanpa membuang emoji/apostrof
+  ---
+  duration_ms: 0.2032
+  type: 'test'
+  ...
+# Subtest: US2: judul dan isi dapat dicari tanpa peka kapital
+ok 20 - US2: judul dan isi dapat dicari tanpa peka kapital
+  ---
+  duration_ms: 1.0985
+  type: 'test'
+  ...
+# Subtest: US2: query kosong atau whitespace cocok dengan setiap catatan
+ok 21 - US2: query kosong atau whitespace cocok dengan setiap catatan
+  ---
+  duration_ms: 0.1576
+  type: 'test'
+  ...
+# Subtest: US2: frasa yang hanya terbentuk dari sambungan judul dan isi tidak cocok
+ok 22 - US2: frasa yang hanya terbentuk dari sambungan judul dan isi tidak cocok
+  ---
+  duration_ms: 0.114
+  type: 'test'
+  ...
+# Subtest: US2: Unicode dengan bentuk berbeda tetap cocok
+ok 23 - US2: Unicode dengan bentuk berbeda tetap cocok
+  ---
+  duration_ms: 0.1266
+  type: 'test'
+  ...
+# Subtest: US2: simbol wildcard SQL diperlakukan sebagai karakter biasa
+ok 24 - US2: simbol wildcard SQL diperlakukan sebagai karakter biasa
+  ---
+  duration_ms: 0.2267
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 0: ""
+ok 25 - P11 input invalid 0: ""
+  ---
+  duration_ms: 4.004
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 1: " "
+ok 26 - P11 input invalid 1: " "
+  ---
+  duration_ms: 0.3424
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 2: "\\t"
+ok 27 - P11 input invalid 2: "\\t"
+  ---
+  duration_ms: 0.1113
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 3: "\\n"
+ok 28 - P11 input invalid 3: "\\n"
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 4: "\\r"
+ok 29 - P11 input invalid 4: "\\r"
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 5: "\\r\\n"
+ok 30 - P11 input invalid 5: "\\r\\n"
+  ---
+  duration_ms: 0.0894
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 6: " "
+ok 31 - P11 input invalid 6: " "
+  ---
+  duration_ms: 1.7438
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 7: " "
+ok 32 - P11 input invalid 7: " "
+  ---
+  duration_ms: 0.2614
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 8: " "
+ok 33 - P11 input invalid 8: " "
+  ---
+  duration_ms: 0.3379
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 9: " "
+ok 34 - P11 input invalid 9: " "
+  ---
+  duration_ms: 0.4486
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 10: " "
+ok 35 - P11 input invalid 10: " "
+  ---
+  duration_ms: 0.1735
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 11: " "
+ok 36 - P11 input invalid 11: " "
+  ---
+  duration_ms: 0.0783
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 12: " "
+ok 37 - P11 input invalid 12: " "
+  ---
+  duration_ms: 0.0551
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 13: "　"
+ok 38 - P11 input invalid 13: "　"
+  ---
+  duration_ms: 0.0477
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 14: "​"
+ok 39 - P11 input invalid 14: "​"
+  ---
+  duration_ms: 0.0472
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 15: "‌"
+ok 40 - P11 input invalid 15: "‌"
+  ---
+  duration_ms: 0.0541
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 16: "‍"
+ok 41 - P11 input invalid 16: "‍"
+  ---
+  duration_ms: 0.0458
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 17: "⁠"
+ok 42 - P11 input invalid 17: "⁠"
+  ---
+  duration_ms: 0.0494
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 18: "﻿"
+ok 43 - P11 input invalid 18: "﻿"
+  ---
+  duration_ms: 0.0535
+  type: 'test'
+  ...
+# Subtest: P11 input invalid 19: " ​\\t"
+ok 44 - P11 input invalid 19: " ​\\t"
+  ---
+  duration_ms: 0.0489
+  type: 'test'
+  ...
+# Subtest: P11 input valid 0: Tugas
+ok 45 - P11 input valid 0: Tugas
+  ---
+  duration_ms: 0.9277
+  type: 'test'
+  ...
+# Subtest: P11 input valid 1: 0
+ok 46 - P11 input valid 1: 0
+  ---
+  duration_ms: 0.1412
+  type: 'test'
+  ...
+# Subtest: P11 input valid 2: 123
+ok 47 - P11 input valid 2: 123
+  ---
+  duration_ms: 0.2576
+  type: 'test'
+  ...
+# Subtest: P11 input valid 3: Café
+ok 48 - P11 input valid 3: Café
+  ---
+  duration_ms: 0.1075
+  type: 'test'
+  ...
+# Subtest: P11 input valid 4: Café
+ok 49 - P11 input valid 4: Café
+  ---
+  duration_ms: 0.1114
+  type: 'test'
+  ...
+# Subtest: P11 input valid 5: 📚
+ok 50 - P11 input valid 5: 📚
+  ---
+  duration_ms: 0.0879
+  type: 'test'
+  ...
+# Subtest: P11 input valid 6: 👩‍💻
+ok 51 - P11 input valid 6: 👩‍💻
+  ---
+  duration_ms: 0.0969
+  type: 'test'
+  ...
+# Subtest: P11 input valid 7: 日本語
+ok 52 - P11 input valid 7: 日本語
+  ---
+  duration_ms: 0.0791
+  type: 'test'
+  ...
+# Subtest: P11 input valid 8: العربية
+ok 53 - P11 input valid 8: العربية
+  ---
+  duration_ms: 0.2474
+  type: 'test'
+  ...
+# Subtest: P11 input valid 9: 中文
+ok 54 - P11 input valid 9: 中文
+  ---
+  duration_ms: 0.2122
+  type: 'test'
+  ...
+# Subtest: P11 input valid 10: O'Brien
+ok 55 - P11 input valid 10: O'Brien
+  ---
+  duration_ms: 0.1265
+  type: 'test'
+  ...
+# Subtest: P11 input valid 11: <judul>
+ok 56 - P11 input valid 11: <judul>
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: P11 input valid 12: %
+ok 57 - P11 input valid 12: %
+  ---
+  duration_ms: 0.0871
+  type: 'test'
+  ...
+# Subtest: P11 input valid 13: _
+ok 58 - P11 input valid 13: _
+  ---
+  duration_ms: 0.0759
+  type: 'test'
+  ...
+# Subtest: P11 input valid 14: a-b
+ok 59 - P11 input valid 14: a-b
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: P11 input valid 15: a_b
+ok 60 - P11 input valid 15: a_b
+  ---
+  duration_ms: 0.0704
+  type: 'test'
+  ...
+# Subtest: P11 input valid 16: a.b
+ok 61 - P11 input valid 16: a.b
+  ---
+  duration_ms: 0.0649
+  type: 'test'
+  ...
+# Subtest: P11 input valid 17: a/b
+ok 62 - P11 input valid 17: a/b
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: P11 input valid 18: Bab 1\\nBab 2
+ok 63 - P11 input valid 18: Bab 1\\nBab 2
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: P11 input valid 19: RPL
+ok 64 - P11 input valid 19: RPL
+  ---
+  duration_ms: 0.0736
+  type: 'test'
+  ...
+# Subtest: P11 search Title Tugas RPL query="rpl"
+ok 65 - P11 search Title Tugas RPL query="rpl"
+  ---
+  duration_ms: 0.2608
+  type: 'test'
+  ...
+# Subtest: P11 search Title Tugas RPL query="  rpl  "
+ok 66 - P11 search Title Tugas RPL query="  rpl  "
+  ---
+  duration_ms: 0.0805
+  type: 'test'
+  ...
+# Subtest: P11 search Title Tugas RPL query=""
+ok 67 - P11 search Title Tugas RPL query=""
+  ---
+  duration_ms: 0.0681
+  type: 'test'
+  ...
+# Subtest: P11 search Title Tugas RPL query="NO_MATCH_987"
+ok 68 - P11 search Title Tugas RPL query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0828
+  type: 'test'
+  ...
+# Subtest: P11 search Content Tugas RPL query="rpl"
+ok 69 - P11 search Content Tugas RPL query="rpl"
+  ---
+  duration_ms: 0.0738
+  type: 'test'
+  ...
+# Subtest: P11 search Content Tugas RPL query="  rpl  "
+ok 70 - P11 search Content Tugas RPL query="  rpl  "
+  ---
+  duration_ms: 0.0777
+  type: 'test'
+  ...
+# Subtest: P11 search Content Tugas RPL query=""
+ok 71 - P11 search Content Tugas RPL query=""
+  ---
+  duration_ms: 0.0792
+  type: 'test'
+  ...
+# Subtest: P11 search Content Tugas RPL query="NO_MATCH_987"
+ok 72 - P11 search Content Tugas RPL query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: P11 search Title Café query="CAFÉ"
+ok 73 - P11 search Title Café query="CAFÉ"
+  ---
+  duration_ms: 0.1502
+  type: 'test'
+  ...
+# Subtest: P11 search Title Café query="  CAFÉ  "
+ok 74 - P11 search Title Café query="  CAFÉ  "
+  ---
+  duration_ms: 0.0928
+  type: 'test'
+  ...
+# Subtest: P11 search Title Café query=""
+ok 75 - P11 search Title Café query=""
+  ---
+  duration_ms: 0.0707
+  type: 'test'
+  ...
+# Subtest: P11 search Title Café query="NO_MATCH_987"
+ok 76 - P11 search Title Café query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0704
+  type: 'test'
+  ...
+# Subtest: P11 search Content Café query="CAFÉ"
+ok 77 - P11 search Content Café query="CAFÉ"
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: P11 search Content Café query="  CAFÉ  "
+ok 78 - P11 search Content Café query="  CAFÉ  "
+  ---
+  duration_ms: 0.0663
+  type: 'test'
+  ...
+# Subtest: P11 search Content Café query=""
+ok 79 - P11 search Content Café query=""
+  ---
+  duration_ms: 0.2553
+  type: 'test'
+  ...
+# Subtest: P11 search Content Café query="NO_MATCH_987"
+ok 80 - P11 search Content Café query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0676
+  type: 'test'
+  ...
+# Subtest: P11 search Title Belajar query="BELAJAR"
+ok 81 - P11 search Title Belajar query="BELAJAR"
+  ---
+  duration_ms: 0.0795
+  type: 'test'
+  ...
+# Subtest: P11 search Title Belajar query="  BELAJAR  "
+ok 82 - P11 search Title Belajar query="  BELAJAR  "
+  ---
+  duration_ms: 0.0837
+  type: 'test'
+  ...
+# Subtest: P11 search Title Belajar query=""
+ok 83 - P11 search Title Belajar query=""
+  ---
+  duration_ms: 0.0653
+  type: 'test'
+  ...
+# Subtest: P11 search Title Belajar query="NO_MATCH_987"
+ok 84 - P11 search Title Belajar query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0536
+  type: 'test'
+  ...
+# Subtest: P11 search Content Belajar query="BELAJAR"
+ok 85 - P11 search Content Belajar query="BELAJAR"
+  ---
+  duration_ms: 0.0413
+  type: 'test'
+  ...
+# Subtest: P11 search Content Belajar query="  BELAJAR  "
+ok 86 - P11 search Content Belajar query="  BELAJAR  "
+  ---
+  duration_ms: 0.0444
+  type: 'test'
+  ...
+# Subtest: P11 search Content Belajar query=""
+ok 87 - P11 search Content Belajar query=""
+  ---
+  duration_ms: 0.0382
+  type: 'test'
+  ...
+# Subtest: P11 search Content Belajar query="NO_MATCH_987"
+ok 88 - P11 search Content Belajar query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0394
+  type: 'test'
+  ...
+# Subtest: P11 search Title 100% query="%"
+ok 89 - P11 search Title 100% query="%"
+  ---
+  duration_ms: 0.2681
+  type: 'test'
+  ...
+# Subtest: P11 search Title 100% query="  %  "
+ok 90 - P11 search Title 100% query="  %  "
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: P11 search Title 100% query=""
+ok 91 - P11 search Title 100% query=""
+  ---
+  duration_ms: 0.0716
+  type: 'test'
+  ...
+# Subtest: P11 search Title 100% query="NO_MATCH_987"
+ok 92 - P11 search Title 100% query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0429
+  type: 'test'
+  ...
+# Subtest: P11 search Content 100% query="%"
+ok 93 - P11 search Content 100% query="%"
+  ---
+  duration_ms: 0.0387
+  type: 'test'
+  ...
+# Subtest: P11 search Content 100% query="  %  "
+ok 94 - P11 search Content 100% query="  %  "
+  ---
+  duration_ms: 0.0379
+  type: 'test'
+  ...
+# Subtest: P11 search Content 100% query=""
+ok 95 - P11 search Content 100% query=""
+  ---
+  duration_ms: 0.0496
+  type: 'test'
+  ...
+# Subtest: P11 search Content 100% query="NO_MATCH_987"
+ok 96 - P11 search Content 100% query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0554
+  type: 'test'
+  ...
+# Subtest: P11 search Title a_b query="_"
+ok 97 - P11 search Title a_b query="_"
+  ---
+  duration_ms: 0.1464
+  type: 'test'
+  ...
+# Subtest: P11 search Title a_b query="  _  "
+ok 98 - P11 search Title a_b query="  _  "
+  ---
+  duration_ms: 0.048
+  type: 'test'
+  ...
+# Subtest: P11 search Title a_b query=""
+ok 99 - P11 search Title a_b query=""
+  ---
+  duration_ms: 0.1258
+  type: 'test'
+  ...
+# Subtest: P11 search Title a_b query="NO_MATCH_987"
+ok 100 - P11 search Title a_b query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0405
+  type: 'test'
+  ...
+# Subtest: P11 search Content a_b query="_"
+ok 101 - P11 search Content a_b query="_"
+  ---
+  duration_ms: 0.0334
+  type: 'test'
+  ...
+# Subtest: P11 search Content a_b query="  _  "
+ok 102 - P11 search Content a_b query="  _  "
+  ---
+  duration_ms: 0.0337
+  type: 'test'
+  ...
+# Subtest: P11 search Content a_b query=""
+ok 103 - P11 search Content a_b query=""
+  ---
+  duration_ms: 0.033
+  type: 'test'
+  ...
+# Subtest: P11 search Content a_b query="NO_MATCH_987"
+ok 104 - P11 search Content a_b query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0325
+  type: 'test'
+  ...
+# Subtest: P11 search Title O'Brien query="o'brien"
+ok 105 - P11 search Title O'Brien query="o'brien"
+  ---
+  duration_ms: 0.0367
+  type: 'test'
+  ...
+# Subtest: P11 search Title O'Brien query="  o'brien  "
+ok 106 - P11 search Title O'Brien query="  o'brien  "
+  ---
+  duration_ms: 0.0351
+  type: 'test'
+  ...
+# Subtest: P11 search Title O'Brien query=""
+ok 107 - P11 search Title O'Brien query=""
+  ---
+  duration_ms: 0.0597
+  type: 'test'
+  ...
+# Subtest: P11 search Title O'Brien query="NO_MATCH_987"
+ok 108 - P11 search Title O'Brien query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0362
+  type: 'test'
+  ...
+# Subtest: P11 search Content O'Brien query="o'brien"
+ok 109 - P11 search Content O'Brien query="o'brien"
+  ---
+  duration_ms: 0.0351
+  type: 'test'
+  ...
+# Subtest: P11 search Content O'Brien query="  o'brien  "
+ok 110 - P11 search Content O'Brien query="  o'brien  "
+  ---
+  duration_ms: 0.0457
+  type: 'test'
+  ...
+# Subtest: P11 search Content O'Brien query=""
+ok 111 - P11 search Content O'Brien query=""
+  ---
+  duration_ms: 0.0355
+  type: 'test'
+  ...
+# Subtest: P11 search Content O'Brien query="NO_MATCH_987"
+ok 112 - P11 search Content O'Brien query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0337
+  type: 'test'
+  ...
+# Subtest: P11 search Title 📚 Buku query="📚"
+ok 113 - P11 search Title 📚 Buku query="📚"
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: P11 search Title 📚 Buku query="  📚  "
+ok 114 - P11 search Title 📚 Buku query="  📚  "
+  ---
+  duration_ms: 0.1018
+  type: 'test'
+  ...
+# Subtest: P11 search Title 📚 Buku query=""
+ok 115 - P11 search Title 📚 Buku query=""
+  ---
+  duration_ms: 0.0506
+  type: 'test'
+  ...
+# Subtest: P11 search Title 📚 Buku query="NO_MATCH_987"
+ok 116 - P11 search Title 📚 Buku query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0681
+  type: 'test'
+  ...
+# Subtest: P11 search Content 📚 Buku query="📚"
+ok 117 - P11 search Content 📚 Buku query="📚"
+  ---
+  duration_ms: 0.0587
+  type: 'test'
+  ...
+# Subtest: P11 search Content 📚 Buku query="  📚  "
+ok 118 - P11 search Content 📚 Buku query="  📚  "
+  ---
+  duration_ms: 0.0959
+  type: 'test'
+  ...
+# Subtest: P11 search Content 📚 Buku query=""
+ok 119 - P11 search Content 📚 Buku query=""
+  ---
+  duration_ms: 0.213
+  type: 'test'
+  ...
+# Subtest: P11 search Content 📚 Buku query="NO_MATCH_987"
+ok 120 - P11 search Content 📚 Buku query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0808
+  type: 'test'
+  ...
+# Subtest: P11 search Title 日本語 query="日本"
+ok 121 - P11 search Title 日本語 query="日本"
+  ---
+  duration_ms: 0.0886
+  type: 'test'
+  ...
+# Subtest: P11 search Title 日本語 query="  日本  "
+ok 122 - P11 search Title 日本語 query="  日本  "
+  ---
+  duration_ms: 0.0853
+  type: 'test'
+  ...
+# Subtest: P11 search Title 日本語 query=""
+ok 123 - P11 search Title 日本語 query=""
+  ---
+  duration_ms: 0.0429
+  type: 'test'
+  ...
+# Subtest: P11 search Title 日本語 query="NO_MATCH_987"
+ok 124 - P11 search Title 日本語 query="NO_MATCH_987"
+  ---
+  duration_ms: 0.2157
+  type: 'test'
+  ...
+# Subtest: P11 search Content 日本語 query="日本"
+ok 125 - P11 search Content 日本語 query="日本"
+  ---
+  duration_ms: 0.2279
+  type: 'test'
+  ...
+# Subtest: P11 search Content 日本語 query="  日本  "
+ok 126 - P11 search Content 日本語 query="  日本  "
+  ---
+  duration_ms: 0.0908
+  type: 'test'
+  ...
+# Subtest: P11 search Content 日本語 query=""
+ok 127 - P11 search Content 日本語 query=""
+  ---
+  duration_ms: 0.0561
+  type: 'test'
+  ...
+# Subtest: P11 search Content 日本語 query="NO_MATCH_987"
+ok 128 - P11 search Content 日本語 query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0621
+  type: 'test'
+  ...
+# Subtest: P11 search Title Bab Dua query="bab dua"
+ok 129 - P11 search Title Bab Dua query="bab dua"
+  ---
+  duration_ms: 0.0529
+  type: 'test'
+  ...
+# Subtest: P11 search Title Bab Dua query="  bab dua  "
+ok 130 - P11 search Title Bab Dua query="  bab dua  "
+  ---
+  duration_ms: 0.1669
+  type: 'test'
+  ...
+# Subtest: P11 search Title Bab Dua query=""
+ok 131 - P11 search Title Bab Dua query=""
+  ---
+  duration_ms: 0.0695
+  type: 'test'
+  ...
+# Subtest: P11 search Title Bab Dua query="NO_MATCH_987"
+ok 132 - P11 search Title Bab Dua query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: P11 search Content Bab Dua query="bab dua"
+ok 133 - P11 search Content Bab Dua query="bab dua"
+  ---
+  duration_ms: 0.0594
+  type: 'test'
+  ...
+# Subtest: P11 search Content Bab Dua query="  bab dua  "
+ok 134 - P11 search Content Bab Dua query="  bab dua  "
+  ---
+  duration_ms: 0.0597
+  type: 'test'
+  ...
+# Subtest: P11 search Content Bab Dua query=""
+ok 135 - P11 search Content Bab Dua query=""
+  ---
+  duration_ms: 0.0764
+  type: 'test'
+  ...
+# Subtest: P11 search Content Bab Dua query="NO_MATCH_987"
+ok 136 - P11 search Content Bab Dua query="NO_MATCH_987"
+  ---
+  duration_ms: 0.062
+  type: 'test'
+  ...
+# Subtest: P11 search Title Deadline query="LINE"
+ok 137 - P11 search Title Deadline query="LINE"
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: P11 search Title Deadline query="  LINE  "
+ok 138 - P11 search Title Deadline query="  LINE  "
+  ---
+  duration_ms: 0.0815
+  type: 'test'
+  ...
+# Subtest: P11 search Title Deadline query=""
+ok 139 - P11 search Title Deadline query=""
+  ---
+  duration_ms: 0.0667
+  type: 'test'
+  ...
+# Subtest: P11 search Title Deadline query="NO_MATCH_987"
+ok 140 - P11 search Title Deadline query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0577
+  type: 'test'
+  ...
+# Subtest: P11 search Content Deadline query="LINE"
+ok 141 - P11 search Content Deadline query="LINE"
+  ---
+  duration_ms: 0.0613
+  type: 'test'
+  ...
+# Subtest: P11 search Content Deadline query="  LINE  "
+ok 142 - P11 search Content Deadline query="  LINE  "
+  ---
+  duration_ms: 0.0586
+  type: 'test'
+  ...
+# Subtest: P11 search Content Deadline query=""
+ok 143 - P11 search Content Deadline query=""
+  ---
+  duration_ms: 0.0562
+  type: 'test'
+  ...
+# Subtest: P11 search Content Deadline query="NO_MATCH_987"
+ok 144 - P11 search Content Deadline query="NO_MATCH_987"
+  ---
+  duration_ms: 0.0678
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=false reminder=0
+ok 145 - P11 filter Semua completed=false reminder=0
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=false reminder=0
+ok 146 - P11 filter Selesai completed=false reminder=0
+  ---
+  duration_ms: 0.07
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=false reminder=0
+ok 147 - P11 filter Belum selesai completed=false reminder=0
+  ---
+  duration_ms: 0.0571
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=false reminder=0
+ok 148 - P11 filter Memiliki reminder completed=false reminder=0
+  ---
+  duration_ms: 0.0529
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=false reminder=1
+ok 149 - P11 filter Semua completed=false reminder=1
+  ---
+  duration_ms: 0.0631
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=false reminder=1
+ok 150 - P11 filter Selesai completed=false reminder=1
+  ---
+  duration_ms: 0.0531
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=false reminder=1
+ok 151 - P11 filter Belum selesai completed=false reminder=1
+  ---
+  duration_ms: 0.0536
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=false reminder=1
+ok 152 - P11 filter Memiliki reminder completed=false reminder=1
+  ---
+  duration_ms: 0.053
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=false reminder=2
+ok 153 - P11 filter Semua completed=false reminder=2
+  ---
+  duration_ms: 0.0644
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=false reminder=2
+ok 154 - P11 filter Selesai completed=false reminder=2
+  ---
+  duration_ms: 0.0611
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=false reminder=2
+ok 155 - P11 filter Belum selesai completed=false reminder=2
+  ---
+  duration_ms: 0.0591
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=false reminder=2
+ok 156 - P11 filter Memiliki reminder completed=false reminder=2
+  ---
+  duration_ms: 0.0756
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=false reminder=3
+ok 157 - P11 filter Semua completed=false reminder=3
+  ---
+  duration_ms: 0.0745
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=false reminder=3
+ok 158 - P11 filter Selesai completed=false reminder=3
+  ---
+  duration_ms: 0.0571
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=false reminder=3
+ok 159 - P11 filter Belum selesai completed=false reminder=3
+  ---
+  duration_ms: 0.0728
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=false reminder=3
+ok 160 - P11 filter Memiliki reminder completed=false reminder=3
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=false reminder=4
+ok 161 - P11 filter Semua completed=false reminder=4
+  ---
+  duration_ms: 0.1054
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=false reminder=4
+ok 162 - P11 filter Selesai completed=false reminder=4
+  ---
+  duration_ms: 0.0691
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=false reminder=4
+ok 163 - P11 filter Belum selesai completed=false reminder=4
+  ---
+  duration_ms: 0.0532
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=false reminder=4
+ok 164 - P11 filter Memiliki reminder completed=false reminder=4
+  ---
+  duration_ms: 0.0539
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=true reminder=0
+ok 165 - P11 filter Semua completed=true reminder=0
+  ---
+  duration_ms: 0.0529
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=true reminder=0
+ok 166 - P11 filter Selesai completed=true reminder=0
+  ---
+  duration_ms: 0.0489
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=true reminder=0
+ok 167 - P11 filter Belum selesai completed=true reminder=0
+  ---
+  duration_ms: 0.0567
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=true reminder=0
+ok 168 - P11 filter Memiliki reminder completed=true reminder=0
+  ---
+  duration_ms: 0.0544
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=true reminder=1
+ok 169 - P11 filter Semua completed=true reminder=1
+  ---
+  duration_ms: 0.0536
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=true reminder=1
+ok 170 - P11 filter Selesai completed=true reminder=1
+  ---
+  duration_ms: 0.0556
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=true reminder=1
+ok 171 - P11 filter Belum selesai completed=true reminder=1
+  ---
+  duration_ms: 0.0573
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=true reminder=1
+ok 172 - P11 filter Memiliki reminder completed=true reminder=1
+  ---
+  duration_ms: 0.053
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=true reminder=2
+ok 173 - P11 filter Semua completed=true reminder=2
+  ---
+  duration_ms: 0.0504
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=true reminder=2
+ok 174 - P11 filter Selesai completed=true reminder=2
+  ---
+  duration_ms: 0.0474
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=true reminder=2
+ok 175 - P11 filter Belum selesai completed=true reminder=2
+  ---
+  duration_ms: 0.0544
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=true reminder=2
+ok 176 - P11 filter Memiliki reminder completed=true reminder=2
+  ---
+  duration_ms: 0.0542
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=true reminder=3
+ok 177 - P11 filter Semua completed=true reminder=3
+  ---
+  duration_ms: 0.0545
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=true reminder=3
+ok 178 - P11 filter Selesai completed=true reminder=3
+  ---
+  duration_ms: 0.0516
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=true reminder=3
+ok 179 - P11 filter Belum selesai completed=true reminder=3
+  ---
+  duration_ms: 0.0541
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=true reminder=3
+ok 180 - P11 filter Memiliki reminder completed=true reminder=3
+  ---
+  duration_ms: 0.0639
+  type: 'test'
+  ...
+# Subtest: P11 filter Semua completed=true reminder=4
+ok 181 - P11 filter Semua completed=true reminder=4
+  ---
+  duration_ms: 0.0555
+  type: 'test'
+  ...
+# Subtest: P11 filter Selesai completed=true reminder=4
+ok 182 - P11 filter Selesai completed=true reminder=4
+  ---
+  duration_ms: 0.1009
+  type: 'test'
+  ...
+# Subtest: P11 filter Belum selesai completed=true reminder=4
+ok 183 - P11 filter Belum selesai completed=true reminder=4
+  ---
+  duration_ms: 0.0761
+  type: 'test'
+  ...
+# Subtest: P11 filter Memiliki reminder completed=true reminder=4
+ok 184 - P11 filter Memiliki reminder completed=true reminder=4
+  ---
+  duration_ms: 2.1695
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-86400000
+ok 185 - P11 deadline validation offset=-86400000
+  ---
+  duration_ms: 0.3625
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-86400000
+ok 186 - P11 upcoming offset=-86400000
+  ---
+  duration_ms: 0.2948
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-3600000
+ok 187 - P11 deadline validation offset=-3600000
+  ---
+  duration_ms: 0.0657
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-3600000
+ok 188 - P11 upcoming offset=-3600000
+  ---
+  duration_ms: 0.0456
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-60000
+ok 189 - P11 deadline validation offset=-60000
+  ---
+  duration_ms: 0.0624
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-60000
+ok 190 - P11 upcoming offset=-60000
+  ---
+  duration_ms: 0.0378
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-1000
+ok 191 - P11 deadline validation offset=-1000
+  ---
+  duration_ms: 0.0419
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-1000
+ok 192 - P11 upcoming offset=-1000
+  ---
+  duration_ms: 0.0314
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-100
+ok 193 - P11 deadline validation offset=-100
+  ---
+  duration_ms: 0.04
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-100
+ok 194 - P11 upcoming offset=-100
+  ---
+  duration_ms: 0.0362
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-10
+ok 195 - P11 deadline validation offset=-10
+  ---
+  duration_ms: 0.0389
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-10
+ok 196 - P11 upcoming offset=-10
+  ---
+  duration_ms: 0.0406
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-2
+ok 197 - P11 deadline validation offset=-2
+  ---
+  duration_ms: 0.0392
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-2
+ok 198 - P11 upcoming offset=-2
+  ---
+  duration_ms: 0.0344
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=-1
+ok 199 - P11 deadline validation offset=-1
+  ---
+  duration_ms: 0.0379
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=-1
+ok 200 - P11 upcoming offset=-1
+  ---
+  duration_ms: 0.0301
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=0
+ok 201 - P11 deadline validation offset=0
+  ---
+  duration_ms: 0.038
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=0
+ok 202 - P11 upcoming offset=0
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=1
+ok 203 - P11 deadline validation offset=1
+  ---
+  duration_ms: 0.1433
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=1
+ok 204 - P11 upcoming offset=1
+  ---
+  duration_ms: 0.0479
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=2
+ok 205 - P11 deadline validation offset=2
+  ---
+  duration_ms: 0.0308
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=2
+ok 206 - P11 upcoming offset=2
+  ---
+  duration_ms: 0.0366
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=10
+ok 207 - P11 deadline validation offset=10
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=10
+ok 208 - P11 upcoming offset=10
+  ---
+  duration_ms: 0.0745
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=100
+ok 209 - P11 deadline validation offset=100
+  ---
+  duration_ms: 0.0495
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=100
+ok 210 - P11 upcoming offset=100
+  ---
+  duration_ms: 0.0374
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=999
+ok 211 - P11 deadline validation offset=999
+  ---
+  duration_ms: 0.0319
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=999
+ok 212 - P11 upcoming offset=999
+  ---
+  duration_ms: 0.0292
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=1000
+ok 213 - P11 deadline validation offset=1000
+  ---
+  duration_ms: 0.0275
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=1000
+ok 214 - P11 upcoming offset=1000
+  ---
+  duration_ms: 0.0292
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=60000
+ok 215 - P11 deadline validation offset=60000
+  ---
+  duration_ms: 0.0258
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=60000
+ok 216 - P11 upcoming offset=60000
+  ---
+  duration_ms: 0.0274
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=3600000
+ok 217 - P11 deadline validation offset=3600000
+  ---
+  duration_ms: 0.0253
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=3600000
+ok 218 - P11 upcoming offset=3600000
+  ---
+  duration_ms: 0.0302
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=86400000
+ok 219 - P11 deadline validation offset=86400000
+  ---
+  duration_ms: 0.0318
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=86400000
+ok 220 - P11 upcoming offset=86400000
+  ---
+  duration_ms: 0.0357
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=604800000
+ok 221 - P11 deadline validation offset=604800000
+  ---
+  duration_ms: 0.0306
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=604800000
+ok 222 - P11 upcoming offset=604800000
+  ---
+  duration_ms: 0.0296
+  type: 'test'
+  ...
+# Subtest: P11 deadline validation offset=NaN
+ok 223 - P11 deadline validation offset=NaN
+  ---
+  duration_ms: 0.053
+  type: 'test'
+  ...
+# Subtest: P11 upcoming offset=NaN
+ok 224 - P11 upcoming offset=NaN
+  ---
+  duration_ms: 0.0298
+  type: 'test'
+  ...
+# Subtest: US4: invalid, lampau, dan tepat sekarang ditolak
+ok 225 - US4: invalid, lampau, dan tepat sekarang ditolak
+  ---
+  duration_ms: 1.9836
+  type: 'test'
+  ...
+# Subtest: US4: satu milidetik di masa depan valid
+ok 226 - US4: satu milidetik di masa depan valid
+  ---
+  duration_ms: 0.2955
+  type: 'test'
+  ...
+# Subtest: US4: tanpa pengingat, nonaktif, tanggal invalid, dan kedaluwarsa tidak dijadwalkan ulang
+ok 227 - US4: tanpa pengingat, nonaktif, tanggal invalid, dan kedaluwarsa tidak dijadwalkan ulang
+  ---
+  duration_ms: 2.0676
+  type: 'test'
+  ...
+# Subtest: US4: pengingat aktif di masa depan layak dijadwalkan
+ok 228 - US4: pengingat aktif di masa depan layak dijadwalkan
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  ...
+# Subtest: US4: tanggal ISO dengan zona waktu berbeda tetap dibandingkan sebagai waktu absolut
+ok 229 - US4: tanggal ISO dengan zona waktu berbeda tetap dibandingkan sebagai waktu absolut
+  ---
+  duration_ms: 0.3775
+  type: 'test'
+  ...
+# Subtest: log kegagalan tidak mengandung isi error, catatan, token, atau baris injeksi
+ok 230 - log kegagalan tidak mengandung isi error, catatan, token, atau baris injeksi
+  ---
+  duration_ms: 3.2613
+  type: 'test'
+  ...
+# Subtest: kode log di luar allowlist ditolak termasuk properti prototype
+ok 231 - kode log di luar allowlist ditolak termasuk properti prototype
+  ---
+  duration_ms: 0.4903
+  type: 'test'
+  ...
+# Subtest: kegagalan output log tidak menggagalkan penanganan mutasi
+ok 232 - kegagalan output log tidak menggagalkan penanganan mutasi
+  ---
+  duration_ms: 0.5417
+  type: 'test'
+  ...
+# Subtest: US5: hanya pengingat aktif di masa depan yang muncul
+ok 233 - US5: hanya pengingat aktif di masa depan yang muncul
+  ---
+  duration_ms: 4.5875
+  type: 'test'
+  ...
+# Subtest: US5: urutkan berdasarkan waktu absolut, bukan urutan leksikografis ISO
+ok 234 - US5: urutkan berdasarkan waktu absolut, bukan urutan leksikografis ISO
+  ---
+  duration_ms: 0.4812
+  type: 'test'
+  ...
+# Subtest: US5: waktu sama diurutkan dengan Id agar hasil konsisten
+ok 235 - US5: waktu sama diurutkan dengan Id agar hasil konsisten
+  ---
+  duration_ms: 0.2109
+  type: 'test'
+  ...
+# Subtest: US5: menyelesaikan catatan tidak otomatis membatalkan pengingat
+ok 236 - US5: menyelesaikan catatan tidak otomatis membatalkan pengingat
+  ---
+  duration_ms: 0.3214
+  type: 'test'
+  ...
+# Subtest: US5: array sumber tidak berubah dan daftar kosong didukung
+ok 237 - US5: array sumber tidak berubah dan daftar kosong didukung
+  ---
+  duration_ms: 0.1917
+  type: 'test'
+  ...
+1..237
+# tests 237
+# suites 0
+# pass 237
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 721.0931

@@ -9,7 +9,9 @@ export const ReminderRepository = {
   },
   async get(noteId: number) {
     const db = await getDatabase();
-    const row = await db.getFirstAsync<Reminder>('SELECT * FROM Reminders WHERE NoteId = ?', noteId);
+    let row: Reminder | null;
+    try { row = await db.getFirstAsync<Reminder>('SELECT * FROM Reminders WHERE NoteId = ?', noteId); }
+    catch { throw new Error('Pengingat gagal dimuat. Silakan coba lagi.'); }
     return row ? { ...row, IsActive: Boolean(row.IsActive) } : null;
   },
   async save(noteId: number, date: string) {

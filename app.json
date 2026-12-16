@@ -33,6 +33,17 @@
       "expo-notifications",
       "@react-native-community/datetimepicker",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "868945ae-ad0b-481f-b0cf-a2c643857dc7"
+      }
+    },
+    "owner": "serados"
   }
 }

@@ -1,12 +1,13 @@
 import { NoteRepository } from '../database/NoteRepository';
 import { ReminderRepository } from '../database/ReminderRepository';
 import { NoteWithReminder } from '../models/Note';
-import { prepareNoteInput } from './NoteRules';
-import { isUpcomingReminder } from './ReminderRules';
+import { prepareNoteInput } from '../domain/NoteRules';
+import { isUpcomingReminder } from '../domain/ReminderRules';
 import { NotificationService } from './NotificationService';
+import { DatabaseVersionError } from '../database/Database';
 
-export { filterNotes } from './NoteRules';
-export { getUpcomingNotes } from './ReminderRules';
+export { filterNotes } from '../domain/NoteRules';
+export { getUpcomingNotes } from '../domain/ReminderRules';
 
 export const NoteService = {
   async list(): Promise<NoteWithReminder[]> {
@@ -15,7 +16,8 @@ export const NoteService = {
       const reminders = await ReminderRepository.list();
       const byNote = new Map(reminders.map(reminder => [reminder.NoteId, reminder]));
       return notes.map(note => ({ ...note, Reminder: byNote.get(note.Id) ?? null }));
-    } catch {
+    } catch (error) {
+      if (error instanceof DatabaseVersionError) throw error;
       throw new Error('Catatan gagal dimuat. Database belum dapat diakses. Silakan coba lagi.');
     }
   },
@@ -57,7 +59,7 @@ export const NoteService = {
     const note = await NoteRepository.get(id);
     const reminder = await ReminderRepository.get(id);
     try {
-      await NotificationService.cancel(id);
+      if (reminder) await NotificationService.cancel(id);
       await NoteRepository.delete(id);
     } catch {
       if (isUpcomingReminder(reminder)) {

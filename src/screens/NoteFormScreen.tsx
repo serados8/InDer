@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { Note } from '../models/Note';
-import { styles } from '../constants/Theme';
-import { Button } from '../components/Button';
+import { notesColors, notesStyles as ui } from '../constants/NotesTheme';
+import { NotesAction } from '../components/NotesAction';
 import { validateTitle } from '../utils/ValidationUtils';
 
 interface NoteFormScreenProps {
@@ -25,19 +25,24 @@ export function NoteFormScreen({ note, busy, onSave, onCancel }: NoteFormScreenP
     setError('');
     onSave(title, content);
   }
-  return <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-      <Text style={styles.title}>{note ? 'Edit catatan' : 'Catatan baru'}</Text>
-      <Text style={styles.muted}>Simpan hal penting, lanjutkan harimu.</Text>
-      <Text style={styles.label}>Judul</Text>
-      <TextInput accessibilityLabel="Judul" autoFocus={!note} style={styles.input} value={title}
-        onChangeText={value => { setTitle(value); setError(''); }} placeholder="Apa yang ingin kamu ingat?" editable={!busy} />
-      {!!error && <Text accessibilityRole="alert" style={styles.muted}>{error}</Text>}
-      <Text style={styles.label}>Isi catatan <Text style={styles.muted}>(opsional)</Text></Text>
-      <TextInput accessibilityLabel="Isi catatan" multiline style={[styles.input, { minHeight: 240, textAlignVertical: 'top' }]}
-        value={content} onChangeText={setContent} placeholder="Tulis detailnya di sini…" editable={!busy} />
-      <Button label={busy ? 'Menyimpan…' : note ? 'Simpan Perubahan' : 'Simpan'} disabled={busy} onPress={submit} />
-      <Button label="Batal" secondary disabled={busy} onPress={onCancel} />
+  return <KeyboardAvoidingView style={ui.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>
+      <View style={ui.toolbar}>
+        <NotesAction label="Batal" disabled={busy} onPress={onCancel} />
+        <NotesAction label={busy ? 'Menyimpan…' : 'Simpan'} primary disabled={busy} onPress={submit} />
+      </View>
+      <Text accessibilityRole="header" style={ui.title}>{note ? 'Edit catatan' : 'Catatan baru'}</Text>
+      <View style={ui.panel}>
+        <TextInput accessibilityLabel="Judul" autoFocus={!note} value={title} keyboardAppearance="dark"
+          placeholderTextColor={notesColors.muted} placeholder="Judul" editable={!busy}
+          style={{ minHeight: 54, color: notesColors.text, fontSize: 20, fontWeight: '600' }}
+          onChangeText={value => { setTitle(value); setError(''); }} />
+        <TextInput accessibilityLabel="Isi catatan, opsional" multiline value={content} keyboardAppearance="dark"
+          placeholderTextColor={notesColors.muted} placeholder="Tulis catatan…" editable={!busy}
+          style={[ui.divider, { minHeight: 170, paddingVertical: 12, textAlignVertical: 'top',
+            color: notesColors.text, fontSize: 16 }]} onChangeText={setContent} />
+      </View>
+      {!!error && <Text accessibilityRole="alert" style={{ color: notesColors.error }}>{error}</Text>}
     </ScrollView>
   </KeyboardAvoidingView>;
 }

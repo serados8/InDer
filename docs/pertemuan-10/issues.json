@@ -1,0 +1,92 @@
+[
+    {
+        "code":  "P10-01",
+        "title":  "[P10][Bug] Deadline lewat selama dialog izin tetap membatalkan jadwal lama",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSimpan pengingat lama 10 menit mendatang. Mulai penggantian ke 1 menit mendatang; simulasi dialog izin berlangsung 2 menit.\n\n## Aktual\ncancelScheduledNotificationAsync dipanggil 2 kali walaupun waktu baru sudah tidak valid. Jadwal lama dibatalkan dan harus dipulihkan tanpa perlu.\n\n## Acceptance criteria perbaikan\nValidasi ulang waktu setelah operasi async dan sebelum pembatalan; jadwal lama tidak disentuh.\n\n## Lokasi\nsrc/services/ReminderService.ts\n\n## Bukti awal\nTest `P10-01` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  2,
+        "url":  "https://github.com/serados8/InDer/issues/2",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-02",
+        "title":  "[P10][Bug] Uji notifikasi meninggalkan jadwal setelah verifikasi gagal",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nJalankan Uji Notifikasi 10 Detik; scheduling berhasil tetapi pembacaan antrean native gagal.\n\n## Aktual\nOperasi dilaporkan gagal, tetapi identifier inder-test tetap ada di antrean dan dapat berbunyi.\n\n## Acceptance criteria perbaikan\nBersihkan jadwal yang baru dibuat saat verifikasi gagal; laporkan jika cleanup juga gagal.\n\n## Lokasi\nsrc/services/NotificationService.ts\n\n## Bukti awal\nTest `P10-02` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  3,
+        "url":  "https://github.com/serados8/InDer/issues/3",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-03",
+        "title":  "[P10][Bug] Error pembatalan uji menampilkan pesan native mentah",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSimulasikan cancelScheduledNotificationAsync gagal saat tombol Uji Notifikasi dijalankan.\n\n## Aktual\nPesan Native cancel bridge failed diteruskan ke SettingsScreen tanpa terjemahan atau penyaringan.\n\n## Acceptance criteria perbaikan\nTampilkan pesan Indonesia yang dapat ditindaklanjuti tanpa detail native.\n\n## Lokasi\nsrc/services/NotificationService.ts\n\n## Bukti awal\nTest `P10-03` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  4,
+        "url":  "https://github.com/serados8/InDer/issues/4",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-04",
+        "title":  "[P10][Bug] Pembacaan detail SQLite membocorkan error mentah ke UI",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSimulasikan getFirstAsync gagal saat edit catatan atau membaca reminder.\n\n## Aktual\nSQLITE_BUSY dan path internal keluar dari repository sebelum blok catch layanan.\n\n## Acceptance criteria perbaikan\nPesan pembacaan catatan/reminder dilokalkan; kondisi tidak ditemukan tetap dibedakan.\n\n## Lokasi\nsrc/database/NoteRepository.ts dan ReminderRepository.ts\n\n## Bukti awal\nTest `P10-04` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  5,
+        "url":  "https://github.com/serados8/InDer/issues/5",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-05",
+        "title":  "[P10][Bug] Handle database tidak ditutup setelah inisialisasi gagal",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSQLite berhasil dibuka, lalu eksekusi PRAGMA/inisialisasi gagal. Tekan retry.\n\n## Aktual\nPromise direset, tetapi closeAsync tidak pernah dipanggil pada koneksi gagal.\n\n## Acceptance criteria perbaikan\nTutup handle gagal sebelum membuka ulang; kegagalan cleanup tidak menutupi error utama.\n\n## Lokasi\nsrc/database/Database.ts\n\n## Bukti awal\nTest `P10-05` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  6,
+        "url":  "https://github.com/serados8/InDer/issues/6",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-06",
+        "title":  "[P10][Bug] Aplikasi lama menerima database dengan versi skema lebih baru",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSimulasikan database user_version=2 dibuka aplikasi yang hanya mendukung versi 1.\n\n## Aktual\ngetDatabase berhasil tanpa memeriksa kompatibilitas versi. Operasi selanjutnya dapat memakai asumsi skema yang salah.\n\n## Acceptance criteria perbaikan\nTolak versi lebih baru dengan pesan upgrade; jangan menulis ulang versi/data; tutup handle.\n\n## Lokasi\nsrc/database/Database.ts\n\n## Bukti awal\nTest `P10-06` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  7,
+        "url":  "https://github.com/serados8/InDer/issues/7",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-07",
+        "title":  "[P10][Bug] Membuka form edit mengubah detik waktu pengingat",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nSimpan pengingat dengan detik 47 (misalnya memakai tombol 1 Menit dari Sekarang); buka form edit tanpa mengubah pilihan.\n\n## Aktual\nInitializer form memotong detik/milidetik menjadi 00. Menyimpan ulang menggeser deadline lebih awal.\n\n## Acceptance criteria perbaikan\nPertahankan timestamp pengingat tersimpan sampai pengguna mengubah picker.\n\n## Lokasi\nsrc/screens/ReminderScreen.tsx\n\n## Bukti awal\nTest `P10-07` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  8,
+        "url":  "https://github.com/serados8/InDer/issues/8",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-08",
+        "title":  "[P10][Bug] Notifikasi catatan dianggap keberhasilan uji di Pengaturan",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nDaftarkan listener Pengaturan, lalu kirim notification received dengan identifier inder-note-1.\n\n## Aktual\nCallback yang mengisi pesan hasil uji terpanggil untuk notifikasi catatan biasa.\n\n## Acceptance criteria perbaikan\nCallback hasil uji hanya menerima inder-test; catatan biasa tidak mengubah hasil uji.\n\n## Lokasi\nsrc/services/NotificationService.ts\n\n## Bukti awal\nTest `P10-08` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  9,
+        "url":  "https://github.com/serados8/InDer/issues/9",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-09",
+        "title":  "[P10][Bug] Pengingat catatan yang sudah hilang meminta izin terlebih dahulu",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nPanggil penyimpanan reminder untuk ID catatan yang sudah dihapus dari layar/data stale.\n\n## Aktual\nrequestPermissionsAsync terpanggil sebelum repository menyatakan catatan tidak ditemukan.\n\n## Acceptance criteria perbaikan\nValidasi keberadaan catatan sebelum dialog izin; jangan mengubah antrean jadwal.\n\n## Lokasi\nsrc/services/ReminderService.ts\n\n## Bukti awal\nTest `P10-09` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  10,
+        "url":  "https://github.com/serados8/InDer/issues/10",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    },
+    {
+        "code":  "P10-10",
+        "title":  "[P10][Bug] Hapus catatan tanpa pengingat bergantung pada API notifikasi",
+        "body":  "## Lingkup\nInDer mobile, Expo SDK 58. Ditemukan saat audit versi `57a582e` setelah distribusi demo P7/P8. Reproduksi otomatis melalui fault injection; bukan klaim insiden yang diamati langsung pada iPhone.\n\n## Reproduksi\nBuat catatan tanpa reminder. Simulasikan API cancel notifikasi gagal; hapus catatan.\n\n## Aktual\nNoteService.delete melempar Catatan gagal dihapus dan record tetap ada meskipun tidak memiliki jadwal.\n\n## Acceptance criteria perbaikan\nPenghapusan catatan tanpa reminder tidak memanggil penjadwal OS; reminder yang ada tetap wajib dibatalkan.\n\n## Lokasi\nsrc/services/NoteService.ts\n\n## Bukti awal\nTest `P10-10` pada `tests/p10-regressions.test.ts` gagal sebelum perubahan production. Log: `docs/pertemuan-10/bukti/before.txt`. Perintah: `node --experimental-strip-types --test tests/p10-regressions.test.ts`.\n",
+        "number":  11,
+        "url":  "https://github.com/serados8/InDer/issues/11",
+        "state":  "closed",
+        "fix_commit":  "ba1cc5f321580358053fb11220a4b71e3fde13c9"
+    }
+]

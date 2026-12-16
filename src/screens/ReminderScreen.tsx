@@ -14,7 +14,8 @@ export function ReminderScreen({ note, busy, onSave, onCancel }: ReminderScreenP
   const now = useNow();
   const [error, setError] = useState('');
   const [date, setDate] = useState(() => {
-    const initial = note.Reminder ? new Date(note.Reminder.ReminderDateTime) : new Date(Date.now() + 3600000);
+    if (note.Reminder) return new Date(note.Reminder.ReminderDateTime);
+    const initial = new Date(Date.now() + 3600000);
     initial.setSeconds(0, 0);
     return initial;
   });
