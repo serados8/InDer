@@ -2,7 +2,7 @@
   require('./Setup.ts');
   const { test } = require('node:test');
   const assert = require('node:assert/strict');
-  const { getUpcomingNotes } = require('../../src/services/ReminderRules.ts');
+  const { getUpcomingNotes } = require('../../src/domain/ReminderRules.ts');
   const { makeNote, makeReminder, referenceTime: now } = require('./Fixtures.ts');
   const ids = (items: { Id: number }[]) => items.map(item => item.Id);
 

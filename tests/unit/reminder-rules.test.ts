@@ -3,7 +3,7 @@
   const { test } = require('node:test');
   const assert = require('node:assert/strict');
   const { validateReminderDate } = require('../../src/utils/ValidationUtils.ts');
-  const { isUpcomingReminder } = require('../../src/services/ReminderRules.ts');
+  const { isUpcomingReminder } = require('../../src/domain/ReminderRules.ts');
   const { makeReminder, referenceTime: now } = require('./Fixtures.ts');
 
   test('US4: invalid, lampau, dan tepat sekarang ditolak', () => {

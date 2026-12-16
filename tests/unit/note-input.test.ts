@@ -2,7 +2,7 @@
   require('./Setup.ts');
   const { test } = require('node:test');
   const assert = require('node:assert/strict');
-  const { prepareNoteInput } = require('../../src/services/NoteRules.ts');
+  const { prepareNoteInput } = require('../../src/domain/NoteRules.ts');
 
   test('US1: judul kosong/whitespace tidak dapat disimpan', () => {
     for (const title of ['', ' ', '\n\t', '\u00a0']) {

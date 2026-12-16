@@ -1,13 +1,13 @@
 import { NoteRepository } from '../database/NoteRepository';
 import { ReminderRepository } from '../database/ReminderRepository';
 import { NoteWithReminder } from '../models/Note';
-import { prepareNoteInput } from './NoteRules';
-import { isUpcomingReminder } from './ReminderRules';
+import { prepareNoteInput } from '../domain/NoteRules';
+import { isUpcomingReminder } from '../domain/ReminderRules';
 import { NotificationService } from './NotificationService';
 import { DatabaseVersionError } from '../database/Database';
 
-export { filterNotes } from './NoteRules';
-export { getUpcomingNotes } from './ReminderRules';
+export { filterNotes } from '../domain/NoteRules';
+export { getUpcomingNotes } from '../domain/ReminderRules';
 
 export const NoteService = {
   async list(): Promise<NoteWithReminder[]> {

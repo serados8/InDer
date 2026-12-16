@@ -4,7 +4,7 @@ import { Note } from '../models/Note';
 import { Reminder } from '../models/Reminder';
 import { validateReminderDate } from '../utils/ValidationUtils';
 import { NotificationService } from './NotificationService';
-import { isUpcomingReminder } from './ReminderRules';
+import { isUpcomingReminder } from '../domain/ReminderRules';
 
 async function restore(note: Note, previous: Reminder | null) {
   if (isUpcomingReminder(previous)) {

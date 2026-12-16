@@ -2,7 +2,7 @@
   require('./Setup.ts');
   const { test } = require('node:test');
   const assert = require('node:assert/strict');
-  const { matchesNoteSearch } = require('../../src/services/NoteRules.ts');
+  const { matchesNoteSearch } = require('../../src/domain/NoteRules.ts');
   const { makeNote } = require('./Fixtures.ts');
 
   test('US2: judul dan isi dapat dicari tanpa peka kapital', () => {
